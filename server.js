@@ -4,10 +4,9 @@ const http = require("http");
 const port = 3000;
 
 const server = http.createServer((req, res) => {
-  const safePath = path.normalize(req.url).replace(/^(\.\.[\/\\])+/, "");
   const filePath = path.join(
     __dirname,
-    safePath === "/" ? "index.html" : safePath,
+    req.url === "/" ? "index.html" : req.url,
   );
   const extName = path.extname(filePath);
   const mimeType = {
